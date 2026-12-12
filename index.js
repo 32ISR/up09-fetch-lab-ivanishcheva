@@ -7,20 +7,18 @@ const cardsEL  = document.querySelector("#cards")
 
 function createCard(item) {
     
-    const { title, author, painting, creationYear, genre, techique } = item
     return `<article class="card">
                     <img
                         class="card__image"
-                        src="https://via.placeholder.com/300x200"
+                        src="${BASE_URL}${item.painting.url}"
                         alt="Название" />
                     <div class="card__body">
-                        <h2 class="card__title">${title}</h2>
-                        <p class="card__text">Дата написания:${creationYear}.getFullYear()</p>
-                        <p class="card__text">Жанр: ${genre ?? 'Отсуствует'}</p>
-                        <p class="card__text">Техника: ${techique ?? 'Отсуствует' }</p>
+                        <h2 class="card__title">${item.title}</h2>
+                        <p class="card__text">Автор: ${item.author}</p>
+                        <p class="card__text">Дата написания:${item.creationYear}</p>
+                        <p class="card__text">Техника: ${item.techique ?? 'Отсуствует' }</p>
                         <div class="card__footer">
-                            <span class="card__price">1200 ₽</span>
-                            <span class="badge badge--yes">В наличии</span>
+                            <span class="badge badge--yes">${item.genre ?? 'Отсуствует'}</span>
                         </div>
                     </div>
                 </article>`
